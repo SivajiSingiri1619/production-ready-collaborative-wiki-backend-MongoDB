@@ -1,0 +1,36 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: collaborative-wiki-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ ping: 1 }).ok ? 0 : 2)", "mongodb://localhost:27017/admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: collaborative-wiki-api
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      PORT: ${PORT:-3000}
+      MONGO_URI: ${MONGO_URI:-mongodb://mongo:27017}
+      DATABASE_NAME: ${DATABASE_NAME:-collaborative_wiki}
+      SEED_DOCUMENT_COUNT: ${SEED_DOCUMENT_COUNT:-10000}
+      SEED_XML_PATH: ${SEED_XML_PATH:-./data/wiki_stub.xml}
+      REVISION_HISTORY_LIMIT: ${REVISION_HISTORY_LIMIT:-20}
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    restart: unless-stopped
+
+volumes:
+  mongo_data:

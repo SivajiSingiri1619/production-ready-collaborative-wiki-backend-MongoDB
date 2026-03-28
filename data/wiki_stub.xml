@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mediawiki>
+  <page>
+    <title>MongoDB Document Model</title>
+    <revision>
+      <text xml:space="preserve">MongoDB stores data in flexible JSON-like documents. This makes it a strong fit for wiki systems, knowledge bases, and content-heavy APIs where schema evolution matters.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Optimistic Concurrency Control</title>
+    <revision>
+      <text xml:space="preserve">Optimistic concurrency control prevents lost updates by checking a version number during writes. Collaborative editors use this pattern to return conflicts instead of silently overwriting content.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Aggregation Pipeline Analytics</title>
+    <revision>
+      <text xml:space="preserve">Aggregation pipelines let backend teams compute analytics directly in the database. Grouping, projection, unwind, and sorting are common building blocks for reports and operational dashboards.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Full Text Search Guide</title>
+    <revision>
+      <text xml:space="preserve">A text index on title and content supports search features in a wiki backend. Ranking by text score helps surface the most relevant results for a reader.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Schema Evolution Strategy</title>
+    <revision>
+      <text xml:space="preserve">Long-lived systems need maintainable schema evolution strategies. Lazy migration on read and background batch migration combine fast rollout with operational safety.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Dockerized API Deployment</title>
+    <revision>
+      <text xml:space="preserve">Docker Compose is useful for local development because it starts the API and database together. Health checks make startup more reliable and easier to automate.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Revision History in Wikis</title>
+    <revision>
+      <text xml:space="preserve">Revision history helps teams inspect how a document changed over time. A capped in-document history can keep the latest edits close to the main page content.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Content Search and Tags</title>
+    <revision>
+      <text xml:space="preserve">Combining search with tag filters improves discovery in collaborative knowledge systems. Tags can also support analytics for topic overlap and co-occurrence frequency.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Backend API Design</title>
+    <revision>
+      <text xml:space="preserve">A clean backend API should provide predictable routes, strong validation, and error handling that helps clients recover from conflicts and missing resources.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Scalable Collaborative Editing</title>
+    <revision>
+      <text xml:space="preserve">Scalable collaboration depends on careful data access patterns, sensible indexes, and efficient update operations. Production systems must protect integrity without locking users out.</text>
+    </revision>
+  </page>
+  <page>
+    <title>MongoDB Query Patterns</title>
+    <revision>
+      <text xml:space="preserve">Query design in MongoDB depends on read patterns, index selection, and document structure. Well-shaped queries make search, analytics, and content retrieval fast.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Knowledge Base Maintenance</title>
+    <revision>
+      <text xml:space="preserve">A knowledge base needs ongoing maintenance tasks such as migrations, reindexing, seeding, and observability. Operational scripts should be safe to run in batches.</text>
+    </revision>
+  </page>
+</mediawiki>

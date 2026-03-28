@@ -1,0 +1,29 @@
+{
+  "name": "collaborative-wiki-backend",
+  "version": "1.0.0",
+  "description": "Production-ready collaborative wiki backend using MongoDB",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "migrate:author": "node scripts/migrate_author_schema.js"
+  },
+  "keywords": [
+    "express",
+    "mongodb",
+    "wiki",
+    "occ",
+    "docker"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "compression": "^1.8.1",
+    "diff": "^8.0.2",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "mongodb": "^6.20.0",
+    "xml2js": "^0.6.2"
+  }
+}
